@@ -1,0 +1,135 @@
+# Movie-Booking
+# 🌐 Full Stack Web Application
+
+An attractive, responsive, and scalable **Full Stack Web Application** built using **Node.js, Express, MongoDB, and EJS**. This project follows the **MVC architecture** and includes authentication, user management, and dynamic pages.
+
+---
+
+## 🚀 Features
+
+* 🔐 User Authentication (Login / Signup)
+* 👤 User Profile Management
+* 🧩 MVC Architecture (Model–View–Controller)
+* 📦 MongoDB Database Integration
+* 🎨 Dynamic UI using EJS Templates
+* 🛡️ Secure Routes & Middleware
+* 📱 Responsive Design
+
+---
+
+## 🛠️ Tech Stack
+
+**Frontend:**
+
+* EJS
+* HTML5
+* CSS3
+* JavaScript
+
+**Backend:**
+
+* Node.js
+* Express.js
+
+**Database:**
+
+* MongoDB
+* Mongoose
+
+**Other Tools:**
+
+* Git & GitHub
+* npm packages
+
+---
+
+## 📂 Project Structure
+
+```bash
+project-root/
+│── controllers/
+│── models/
+│── routes/
+│── views/
+│   ├── pages/
+│   └── partials/
+│── public/
+│   ├── css/
+│   ├── js/
+│   └── images/
+│── config/
+│── app.js
+│── package.json
+│── README.md
+```
+
+---
+
+## ⚙️ Installation & Setup
+
+Follow these steps to run the project locally:
+
+```bash
+# Clone the repository
+git clone https://github.com/divyasolanki07/Movie-Booking.git
+
+# Go to project directory
+cd Movie-Booking
+
+# Install dependencies
+npm install
+
+# Start the server
+npm start
+```
+
+Server will run on:
+
+```
+http://localhost:3000
+```
+
+---
+
+## 🔑 Environment Variables
+
+Create a `.env` file in the root directory and add:
+
+```env
+PORT=3000
+MONGODB_URI=your_mongodb_connection_string
+SESSION_SECRET=your_secret_key
+```
+
+---
+
+## 📸 Screenshots
+
+> *(You can add screenshots here for better presentation)*
+
+---
+
+## 📌 Future Enhancements
+
+* 🌍 Deployment (Render / Vercel)
+* 📧 Email Verification
+* 🔔 Notifications
+* 🧑‍💼 Admin Panel
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! Feel free to fork this repository and submit a pull request.
+
+---
+
+## 🙋‍♀️ Author
+
+**Divya Solanki**
+💼 Full Stack Developer (Learning & Building)
+📫 GitHub: [https://github.com/your-username](https://github.com/divyasolanki07)
+
+---
+
+⭐ If you like this project, don’t forget to give it a **star** on GitHub!

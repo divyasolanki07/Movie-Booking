@@ -1,0 +1,26 @@
+<%- include('../partials/header') %>
+
+<h4>My Tickets</h4>
+
+<table class="table">
+  <tr>
+    <th>Movie</th>
+    <th>Seats</th>
+    <th>Actions</th>
+  </tr>
+
+  <% tickets.forEach(t => { %>
+    <tr>
+      <td><%= t.show.movie.title %></td>
+      <td><%= t.seatNumber %></td>
+      <td>
+        <a href="/tickets/edit/<%= t._id %>" class="btn btn-sm btn-outline-primary">Edit</a>
+        <form method="POST" action="/tickets/delete/<%= t._id %>" style="display:inline" onsubmit="return confirm('Cancel this booking?')">
+          <button class="btn btn-sm btn-outline-danger">Cancel</button>
+        </form>
+      </td>
+    </tr>
+  <% }) %>
+</table>
+
+<%- include('../partials/footer') %>

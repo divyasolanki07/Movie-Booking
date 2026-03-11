@@ -1,0 +1,79 @@
+<%- include('../partials/header') %>
+
+  <h4>Shows</h4>
+
+  <% if (user && user.role === 'admin') { %>
+    <button type="button" class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#addShowModal">
+      Add Show
+    </button>
+  <% } %>
+
+  <div class="modal fade" id="addShowModal" tabindex="-1">
+    <div class="modal-dialog">
+      <form class="modal-content" method="POST" action="/shows/add">
+        <div class="modal-header">
+          <h5 class="modal-title">Add Show</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <select name="movie" class="form-control mb-3" required>
+            <option value="">Select Movie</option>
+            <% movies.forEach(m=> { %>
+              <option value="<%= m._id %>">
+                <%= m.title %>
+              </option>
+              <% }) %>
+          </select>
+          <select name="screen" class="form-control mb-3" required>
+            <option value="">Select Screen</option>
+
+            <% screens.forEach(s=> { %>
+              <option value="<%= s._id %>">
+                <%= s.theater ? s.theater.name + ' - ' : '' %>Screen <%= s.screenNumber %>
+              </option>
+              <% }) %>
+          </select>
+          <input type="date" name="date" class="form-control mb-3" required>
+          <input type="time" name="time" class="form-control mb-3" required>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <table class="table">
+    <tr>
+      <th>Movie</th>
+      <th>Date</th>
+      <th>Time</th>
+      <th>Action</th>
+    </tr>
+
+    <% shows.forEach(s=> { %>
+      <tr>
+        <td>
+          <%= s.movie.title %>
+        </td>
+        <td>
+          <%= s.date.toDateString() %>
+        </td>
+        <td>
+          <%= s.time %>
+        </td>
+        <td>
+          <a href="/seat/<%= s._id %>" class="btn btn-primary btn-sm">Book Seats</a>
+          <% if (user && user.role === 'admin') { %>
+            <a href="/shows/edit/<%= s._id %>" class="btn btn-sm btn-outline-primary">Edit</a>
+            <form method="POST" action="/shows/delete/<%= s._id %>" style="display:inline" onsubmit="return confirm('Delete this show?')">
+              <button class="btn btn-sm btn-outline-danger">Delete</button>
+            </form>
+          <% } %>
+        </td>
+      </tr>
+      <% }) %>
+  </table>
+
+  <%- include('../partials/footer') %>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

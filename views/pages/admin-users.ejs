@@ -1,0 +1,62 @@
+<%- include('../partials/header') %>
+
+<h4>Admin — Manage Users</h4>
+
+<!-- Add User button (modal) -->
+<button type="button" class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#addUserModal">Add User</button>
+
+<div class="modal fade" id="addUserModal" tabindex="-1">
+  <div class="modal-dialog">
+    <form class="modal-content" method="POST" action="/admin/users/add">
+      <div class="modal-header">
+        <h5 class="modal-title">Add User</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <input name="name" class="form-control mb-2" placeholder="Name" required>
+        <input name="email" class="form-control mb-2" placeholder="Email" required>
+        <input name="password" type="password" class="form-control mb-2" placeholder="Password" required>
+        <select name="role" class="form-control mb-2">
+          <option value="user">User</option>
+          <option value="admin">Admin</option>
+        </select>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary">Create</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<table class="table">
+  <tr>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Role</th>
+    <th>Action</th>
+  </tr>
+  <% users.forEach(u => { %>
+    <tr>
+      <td><%= u.name %></td>
+      <td><%= u.email %></td>
+      <td><%= u.role %></td>
+      <td>
+        <a class="btn btn-sm btn-secondary" href="/admin/users/edit/<%= u._id %>">Edit</a>
+        <form method="POST" action="/admin/users/delete/<%= u._id %>" style="display:inline" onsubmit="return confirm('Delete this user?')">
+          <button class="btn btn-sm btn-danger">Delete</button>
+        </form>
+        <% if (u.role !== 'admin') { %>
+          <form method="POST" action="/admin/users/promote/<%= u._id %>" style="display:inline">
+            <button class="btn btn-sm btn-primary">Promote</button>
+          </form>
+        <% } else { %>
+          <form method="POST" action="/admin/users/demote/<%= u._id %>" style="display:inline" onsubmit="return confirm('Demote this admin?')">
+            <button class="btn btn-sm btn-warning">Demote</button>
+          </form>
+        <% } %>
+      </td>
+    </tr>
+  <% }) %>
+</table>
+
+<%- include('../partials/footer') %>

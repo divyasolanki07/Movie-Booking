@@ -1,0 +1,32 @@
+<%- include('../partials/header') %>
+
+<h4>My Dashboard</h4>
+
+<p>Welcome back, <strong><%= user.name %></strong> — here are your bookings.</p>
+
+<table class="table">
+  <tr>
+    <th>Movie</th>
+    <th>Seats</th>
+    <th>Date</th>
+    <th>Time</th>
+    <th>Actions</th>
+  </tr>
+
+  <% tickets.forEach(t => { %>
+    <tr>
+      <td><%= t.show.movie.title %></td>
+      <td><%= t.seatNumber %></td>
+      <td><%= new Date(t.show.date).toDateString() %></td>
+      <td><%= t.show.time %></td>
+      <td>
+        <a href="/tickets/edit/<%= t._id %>" class="btn btn-sm btn-outline-primary">Edit</a>
+        <form method="POST" action="/tickets/delete/<%= t._id %>" style="display:inline" onsubmit="return confirm('Cancel this booking?')">
+          <button class="btn btn-sm btn-outline-danger">Cancel</button>
+        </form>
+      </td>
+    </tr>
+  <% }) %>
+</table>
+
+<%- include('../partials/footer') %>

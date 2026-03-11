@@ -1,0 +1,12 @@
+<%- include('../partials/header') %>
+
+<h4>Edit Theater</h4>
+
+<form method="POST" action="/theaters/update/<%= theater._id %>">
+  <input name="name" class="form-control mb-2" placeholder="Theater Name" value="<%= theater.name %>">
+  <input name="location" class="form-control mb-2" placeholder="Location" value="<%= theater.location %>">
+  <button class="btn btn-primary">Save Changes</button>
+  <a href="/theaters" class="btn btn-outline-primary">Cancel</a>
+</form>
+
+<%- include('../partials/footer') %>

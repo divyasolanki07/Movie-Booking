@@ -1,0 +1,27 @@
+<%- include('../partials/header') %>
+
+<h4>Edit Show</h4>
+
+<form method="POST" action="/shows/update/<%= show._id %>">
+  <select name="movie" class="form-control mb-3" required>
+    <option value="">Select Movie</option>
+    <% movies.forEach(m=> { %>
+      <option value="<%= m._id %>" <%= String(m._id) === String(show.movie) ? 'selected' : '' %>><%= m.title %></option>
+    <% }) %>
+  </select>
+
+  <select name="screen" class="form-control mb-3" required>
+    <option value="">Select Screen</option>
+    <% screens.forEach(s=> { %>
+      <option value="<%= s._id %>" <%= String(s._id) === String(show.screen) ? 'selected' : '' %>><%= s.theater ? s.theater.name + ' - ' : '' %>Screen <%= s.screenNumber %></option>
+    <% }) %>
+  </select>
+
+  <input type="date" name="date" class="form-control mb-3" value="<%= show.date.toISOString().slice(0,10) %>" required>
+  <input type="time" name="time" class="form-control mb-3" value="<%= show.time %>" required>
+
+  <button class="btn btn-primary">Save Changes</button>
+  <a href="/shows" class="btn btn-outline-primary">Cancel</a>
+</form>
+
+<%- include('../partials/footer') %>

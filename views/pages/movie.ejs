@@ -1,0 +1,37 @@
+<%- include('../partials/header') %>
+
+<% if (user && user.role === 'admin') { %>
+  <h4>Add Movie</h4>
+
+  <form method="POST" action="/movies/add">
+    <input name="title" class="form-control mb-2" placeholder="Movie Title">
+    <input name="genre" class="form-control mb-2" placeholder="Genre">
+    <input name="duration" class="form-control mb-2" placeholder="Duration">
+    <button class="btn btn-primary">Add Movie</button>
+  </form>
+<% } %>
+
+<hr>
+
+<table class="table">
+  <tr>
+    <th>Title</th><th>Genre</th><th>Duration</th><th>Actions</th>
+  </tr>
+  <% movies.forEach(m => { %>
+    <tr>
+      <td><%= m.title %></td>
+      <td><%= m.genre %></td>
+      <td><%= m.duration %></td>
+      <td>
+        <% if (user && user.role === 'admin') { %>
+          <a href="/movies/edit/<%= m._id %>" class="btn btn-sm btn-secondary">Edit</a>
+          <form method="POST" action="/movies/delete/<%= m._id %>" style="display:inline" onsubmit="return confirm('Delete this movie?')">
+            <button class="btn btn-sm btn-danger">Delete</button>
+          </form>
+        <% } %>
+      </td>
+    </tr>
+  <% }) %>
+</table>
+
+<%- include('../partials/footer') %>

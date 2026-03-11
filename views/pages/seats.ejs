@@ -1,0 +1,22 @@
+<%- include('../partials/header') %>
+
+  <h4>Select Seats</h4>
+
+  <form method="POST" action="/seat/<%= show._id %>">
+    <% const rows=['A','B','C','D','E']; %>
+
+      <% rows.forEach(r=> { %>
+        <div class="mb-2">
+          <% for(let i=1;i<=10;i++){ let seat=r+i; let booked=show.bookedSeats.includes(seat); %>
+            <label class="seat <%= booked ? 'booked' : '' %>">
+              <input type="checkbox" name="seats[]" value="<%= seat %>" <%=booked ? 'disabled' : '' %>>
+              <%= seat %>
+            </label>
+            <% } %>
+        </div>
+        <% }) %>
+
+          <button class="btn btn-success mt-3">Confirm Booking</button>
+  </form>
+
+  <%- include('../partials/footer') %>

@@ -1,0 +1,204 @@
+:root {
+  --primary-color: #6c5ce7;
+  --secondary-color: #a29bfe;
+  --bg-dark: #0f0c29;
+  --bg-gradient: linear-gradient(to right, #24243e, #302b63, #0f0c29);
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+  --text-light: #ffffff;
+  --text-muted: #b2bec3;
+  --success-color: #00b894;
+  --warning-color: #fdcb6e;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg-gradient);
+  color: var(--text-light);
+  min-height: 100vh;
+}
+/* .bt{
+  background: var(--glass-bg);
+  
+} */
+/* Navbar */
+.navbar {
+  background: rgba(15, 12, 41, 0.8) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: var(--glass-border);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: 1px;
+  background: -webkit-linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Cards */
+.card {
+  background: var(--glass-bg);
+  border: var(--glass-border);
+  backdrop-filter: blur(5px);
+  color: var(--text-light);
+  border-radius: 16px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  border-color: var(--primary-color);
+}
+
+.card-title {
+  font-weight: 600;
+  color: var(--secondary-color);
+}
+
+.text-muted {
+  color: var(--text-muted) !important;
+}
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+  border: none;
+  font-weight: 500;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+  opacity: 0.9;
+}
+
+.btn-outline-primary {
+  border-color: var(--primary-color);
+  color: var(--secondary-color);
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+/* Tables */
+.table {
+  color: var(--text-light);
+  border-color: rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+}
+
+.table th {
+  border-bottom-color: rgba(255, 255, 255, 0.2);
+  color: var(--secondary-color);
+  font-weight: 600;
+  background: var(--glass-bg);
+}
+
+.table td {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+  color: var(--secondary-color);
+  background: var(--glass-bg);
+}
+
+/* Seats */
+.seat {
+  width: 40px;
+  height: 40px;
+  margin: 6px;
+  border-radius: 8px 8px 12px 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: var(--glass-border);
+  color: var(--text-light);
+  transition: all 0.2s;
+}
+
+.seat:not(.booked):hover {
+  background-color: var(--primary-color);
+  transform: scale(1.1);
+}
+
+.seat input {
+  display: none;
+}
+
+.seat:has(input:checked) {
+  background-color: var(--success-color);
+  color: white;
+  box-shadow: 0 0 10px var(--success-color);
+}
+
+.seat.booked {
+  background-color: #d63031;
+  opacity: 0.5;
+  cursor: not-allowed;
+  border-color: transparent;
+}
+
+/* Forms */
+.form-control {
+  background: rgba(255, 255, 255, 0.05);
+  border: var(--glass-border);
+  color: var(--text-light);
+}
+
+/* Make native select match the dark theme where possible. Note: some OS/browsers render the dropdown using native UI which may not inherit all styles. */
+select.form-control {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-light);
+}
+
+/* Options styling (works in most modern browsers on desktop) */
+select.form-control option,
+.form-control option {
+  background: #1e1e2f;
+  color: var(--text-light);
+}
+
+/* Hide default dropdown arrow on some browsers (optional) */
+select.form-control::-ms-expand {
+  display: none;
+}
+
+.form-control:focus {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-light);
+  box-shadow: none;
+  border-color: var(--primary-color);
+}
+
+.form-control::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* Modals */
+.modal-content {
+  background: #1e1e2f;
+  border: var(--glass-border);
+  color: var(--text-light);
+}
+
+.modal-header {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.modal-footer {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+.btn-close {
+  filter: invert(1);
+}

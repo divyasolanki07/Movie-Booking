@@ -1,0 +1,65 @@
+<%- include('../partials/header') %>
+
+  <% if (user && user.role === 'admin') { %>
+    <h4>Add Theater</h4>
+
+    <form method="POST" action="/theaters/add">
+      <input name="name" class="form-control mb-2" placeholder="Theater Name">
+      <input name="location" class="form-control mb-2" placeholder="Location">
+      <button class="btn btn-primary">Add Theater</button>
+    </form>
+  <% } %>
+
+  <hr>
+
+  <table class="table">
+    <tr>
+      <th>Name</th>
+      <th>Location</th>
+      <th>Action</th>
+    </tr>
+    <% theaters.forEach(t=> { %>
+      <tr>
+        <td>
+          <%= t.name %>
+        </td>
+        <td>
+          <%= t.location %>
+        </td>
+        <td>
+          <% if (user && user.role === 'admin') { %>
+            <a href="/theaters/edit/<%= t._id %>" class="btn btn-sm btn-secondary">Edit</a>
+            <form method="POST" action="/theaters/delete/<%= t._id %>" style="display:inline" onsubmit="return confirm('Delete this theater?')">
+              <button class="btn btn-sm btn-danger">Delete</button>
+            </form>
+
+            <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal"
+              data-bs-target="#addScreenModal<%= t._id %>">
+              Add Screen
+            </button>
+          <% } %>
+          <div class="modal fade" id="addScreenModal<%= t._id %>" tabindex="-1">
+            <div class="modal-dialog">
+              <form class="modal-content" method="POST" action="/screens/add">
+                <input type="hidden" name="theater" value="<%= t._id %>">
+                <div class="modal-header">
+                  <h5 class="modal-title">Add Screen to <%= t.name %>
+                  </h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                  <input name="screenNumber" class="form-control" placeholder="Screen Number" required>
+                </div>
+                <div class="modal-footer">
+                  <button class="btn btn-primary">Save</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </td>
+      </tr>
+      <% }) %>
+  </table>
+
+  <%- include('../partials/footer') %>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
